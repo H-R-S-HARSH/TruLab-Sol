@@ -1,0 +1,13 @@
+# Netlify reads this from the repo root.
+# Connect the GitHub repo, then deploy. Do not set the publish folder to frontend/ or the repo root.
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# React Router paths such as /about and /enquiry must serve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

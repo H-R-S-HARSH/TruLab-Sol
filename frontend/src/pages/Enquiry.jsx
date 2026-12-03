@@ -28,7 +28,8 @@ export default function Enquiry() {
     setStatus(null);
 
     try {
-      const response = await fetch('/api/enquiry', {
+      const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+      const response = await fetch(`${apiBase}/api/enquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -42,10 +43,9 @@ export default function Enquiry() {
       }
     } catch {
       setStatus({
-        type: 'success',
-        message: 'Enquiry recorded locally. Our team will contact you shortly.',
+        type: 'error',
+        message: 'Could not reach the server. Please try again later or call us directly.',
       });
-      setForm(initialForm);
     } finally {
       setLoading(false);
     }
